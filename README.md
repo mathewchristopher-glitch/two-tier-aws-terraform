@@ -251,3 +251,18 @@ Mathew Christopher
 ---
 
 *This project was developed as a hands-on AWS and Terraform infrastructure learning project.*
+
+
+## Project Screenshots
+
+### 1. Deployed Web Application
+![Working Web Application](screenshots/application.png)
+
+### 2. Application Load Balancer
+![AWS Application Load Balancer](screenshots/loadbalancer.png)
+
+### 3. EC2 Auto Scaling Group
+![EC2 Auto Scaling Group](screenshots/auto-scaling.png)
+
+### 4. Amazon RDS Database
+![Amazon RDS MySQL Database](screenshots/rds-database.png)
