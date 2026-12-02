@@ -15,18 +15,15 @@ This project deploys a two-tier architecture consisting of:
 - **Networking:** Custom VPC with public and private subnets, Internet Gateway, and NAT Gateway.
 - **Security:** Security Groups control communication between application and database tiers.
 
+
 ## Architecture
 
 ```mermaid
 flowchart TB
-    U[Internet Users] --> ALB[Application Load Balancer]
-
-    <CodeBlock language="mermaid" editable>
-flowchart TB
     USERS((Internet Users))
     IGW[Internet Gateway]
 
-    USERS -->|HTTP traffic| IGW
+    USERS -->|HTTP Port 80| IGW
 
     subgraph VPC["AWS VPC - 10.0.0.0/16"]
 
@@ -37,24 +34,23 @@ flowchart TB
 
         subgraph APP["Private Application Subnets"]
             ASG["EC2 Auto Scaling Group"]
-            EC2["EC2 Instances - Apache Web Server"]
+            EC2["EC2 Instances - Apache"]
         end
 
-        subgraph DATABASE["Private Database Subnets"]
-            RDS["Amazon RDS - MySQL 8.0"]
+        subgraph DB["Private Database Subnets"]
+            RDS[("Amazon RDS - MySQL 8.0")]
         end
 
-        ALB -->|"HTTP - Port 80"| ASG
+        ALB -->|HTTP Port 80| ASG
         ASG --> EC2
-        EC2 -->|"MySQL - Port 3306"| RDS
-        EC2 -->|"Outbound internet access"| NAT
-
+        EC2 -->|MySQL Port 3306| RDS
+        EC2 -->|Outbound internet traffic| NAT
     end
 
     IGW --> ALB
     NAT --> IGW
-</CodeBlock>
 ```
+
 
 ## AWS Services Used
 
