@@ -21,20 +21,39 @@ This project deploys a two-tier architecture consisting of:
 flowchart TB
     U[Internet Users] --> ALB[Application Load Balancer]
 
-    subgraph VPC[AWS VPC - 10.0.0.0/16]
-        IGW[Internet Gateway]
-        ALB --> PUB[Public Subnets]
+    <CodeBlock language="mermaid" editable>
+flowchart TB
+    USERS((Internet Users))
+    IGW[Internet Gateway]
 
-        PUB --> NAT[NAT Gateway]
+    USERS -->|HTTP traffic| IGW
 
-        PUB --> APP[Private Application Subnets]
-        APP --> EC2[EC2 Instances - Apache]
-        EC2 --> DB[Private RDS MySQL Database]
+    subgraph VPC["AWS VPC - 10.0.0.0/16"]
 
-        NAT --> APP
+        subgraph PUBLIC["Public Subnets"]
+            ALB["Application Load Balancer"]
+            NAT["NAT Gateway"]
+        end
+
+        subgraph APP["Private Application Subnets"]
+            ASG["EC2 Auto Scaling Group"]
+            EC2["EC2 Instances - Apache Web Server"]
+        end
+
+        subgraph DATABASE["Private Database Subnets"]
+            RDS["Amazon RDS - MySQL 8.0"]
+        end
+
+        ALB -->|"HTTP - Port 80"| ASG
+        ASG --> EC2
+        EC2 -->|"MySQL - Port 3306"| RDS
+        EC2 -->|"Outbound internet access"| NAT
+
     end
 
-    IGW --> PUB
+    IGW --> ALB
+    NAT --> IGW
+</CodeBlock>
 ```
 
 ## AWS Services Used
